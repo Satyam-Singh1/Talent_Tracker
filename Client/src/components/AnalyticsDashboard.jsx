@@ -21,10 +21,7 @@ const AnalyticsDashboard = () => {
     setExportStatus({ type: 'png', loading: true });
     
     try {
-      // Since html2canvas isn't available, we'll create a simple canvas export
-      // In a real environment, you would use html2canvas here
-      
-      // Simulate export process
+     
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // Create a simple text-based export as fallback

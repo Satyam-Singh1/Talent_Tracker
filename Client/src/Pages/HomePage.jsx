@@ -155,7 +155,7 @@ const HomePage = () => {
                     }`}>
                       Total Applications: <span className={`font-semibold ${theme.text.primary}`}>{counts.total}</span>
                     </p>
-                 
+                
                   </div>
                 </div>
                 <div className="hidden md:flex items-center space-x-6">

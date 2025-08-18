@@ -55,19 +55,6 @@ const SimpleResumeUpload = ({ currentResume, onResumeChange }) => {
         
         // Option 1: Direct window.open
         window.open(resumeUrl, '_blank');
-        
-        // Option 2: If direct access doesn't work, fetch and create blob URL
-        // Uncomment below and comment above if needed
-        /*
-        const response = await axiosInstance.get(`/upload/resume/${currentResume.filename}`, {
-          responseType: 'blob'
-        });
-        const blob = new Blob([response.data], { type: response.headers['content-type'] });
-        const url = URL.createObjectURL(blob);
-        window.open(url, '_blank');
-        // Clean up the URL after some time
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-        */
       } catch (error) {
         console.error('Error viewing resume:', error);
         toast.error('Failed to open resume');

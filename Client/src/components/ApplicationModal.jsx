@@ -230,14 +230,7 @@ const ApplicationModal = ({ application = null, onClose }) => {
                 Upload a resume file (PDF, DOC, DOCX) or provide a link above
               </p>
               {/* Debug info */}
-              {formData.resumeFile && (
-                <div className="mt-2 p-2 bg-gray-700/50 rounded text-xs text-gray-400">
-                  <p>Debug: Resume file loaded</p>
-                  <p>Type: {typeof formData.resumeFile}</p>
-                  <p>Name: {formData.resumeFile?.originalName || formData.resumeFile?.name || 'N/A'}</p>
-                  <p>Size: {formData.resumeFile?.size || 'N/A'} bytes</p>
-                </div>
-              )}
+             
             </div>
           </div>
 

@@ -1,8 +1,8 @@
 import React from 'react';
 import { useApplicationStore } from '../Store/applicationStore';
-import { Search, Filter, X } from 'lucide-react';
+import { Search, Filter, X, ChevronDown } from 'lucide-react';
 
-const FilterBar = () => {
+const FilterBar = ({ isDarkMode = true }) => {
   const { filters, setFilters, fetchKanbanData } = useApplicationStore();
 
   const handleSearchChange = (e) => {
@@ -37,20 +37,61 @@ const FilterBar = () => {
            (filters.experience && filters.experience !== 'all');
   };
 
+  // Theme-aware classes
+  const getThemeClasses = () => {
+    if (isDarkMode) {
+      return {
+        container: "bg-gray-900/20 backdrop-blur-sm border-b border-white/5",
+        searchInput: "pl-12 pr-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-xl text-white placeholder-gray-400 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all backdrop-blur-sm w-full sm:w-80",
+        searchIcon: "w-5 h-5 text-gray-400 absolute left-4 top-3",
+        clearSearchBtn: "absolute right-4 top-3 text-gray-400 hover:text-white transition-colors",
+        dropdownContainer: "relative",
+        dropdown: "appearance-none px-4 py-3 pr-10 bg-gray-800/50 border border-gray-600/50 rounded-xl text-gray-300 hover:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500/50 transition-all cursor-pointer backdrop-blur-sm",
+        dropdownIcon: "absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none",
+        clearFiltersBtn: "px-4 py-3 bg-red-500/20 text-red-400 border border-red-500/30 rounded-xl hover:bg-red-500/30 hover:text-red-300 hover:border-red-500/50 transition-all flex items-center space-x-2 backdrop-blur-sm",
+        filterCount: "flex items-center space-x-2 text-sm text-purple-400",
+        viewButtons: {
+          active: "px-3 py-1 bg-purple-500/20 text-purple-400 rounded-lg border border-purple-500/30 transition-all",
+          inactive: "px-3 py-1 hover:bg-gray-700/50 text-gray-400 hover:text-white rounded-lg transition-all"
+        },
+        viewText: "text-sm text-gray-400"
+      };
+    } else {
+      return {
+        container: "bg-white/30 backdrop-blur-sm border-b border-gray-200/50 shadow-sm",
+        searchInput: "pl-12 pr-4 py-3 bg-white/70 border border-gray-300/50 rounded-xl text-gray-900 placeholder-gray-500 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all backdrop-blur-sm w-full sm:w-80 shadow-sm",
+        searchIcon: "w-5 h-5 text-gray-500 absolute left-4 top-3",
+        clearSearchBtn: "absolute right-4 top-3 text-gray-500 hover:text-gray-700 transition-colors",
+        dropdownContainer: "relative",
+        dropdown: "appearance-none px-4 py-3 pr-10 bg-white/70 border border-gray-300/50 rounded-xl text-gray-700 hover:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500/50 transition-all cursor-pointer backdrop-blur-sm shadow-sm",
+        dropdownIcon: "absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none",
+        clearFiltersBtn: "px-4 py-3 bg-red-50/70 text-red-600 border border-red-300/50 rounded-xl hover:bg-red-100/70 hover:text-red-700 hover:border-red-400/50 transition-all flex items-center space-x-2 backdrop-blur-sm shadow-sm",
+        filterCount: "flex items-center space-x-2 text-sm text-purple-600",
+        viewButtons: {
+          active: "px-3 py-1 bg-purple-100/70 text-purple-700 rounded-lg border border-purple-300/50 transition-all shadow-sm",
+          inactive: "px-3 py-1 hover:bg-gray-100/70 text-gray-600 hover:text-gray-800 rounded-lg transition-all"
+        },
+        viewText: "text-sm text-gray-600"
+      };
+    }
+  };
+
+  const theme = getThemeClasses();
+
   return (
-    <div className="bg-gray-900/20 backdrop-blur-sm border-b border-white/5 mb-5">
+    <div className={`${theme.container} mb-5`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
             {/* Search */}
             <div className="relative">
-              <Search className="w-5 h-5 text-gray-400 absolute left-4 top-3" />
+              <Search className={theme.searchIcon} />
               <input
                 type="text"
                 placeholder="Search applications..."
                 value={filters.search || ''}
                 onChange={handleSearchChange}
-                className="pl-12 pr-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-xl text-white placeholder-gray-400 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all backdrop-blur-sm w-full sm:w-80"
+                className={theme.searchInput}
               />
               {filters.search && (
                 <button
@@ -58,51 +99,58 @@ const FilterBar = () => {
                     setFilters({ search: '' });
                     fetchKanbanData();
                   }}
-                  className="absolute right-4 top-3 text-gray-400 hover:text-white"
+                  className={theme.clearSearchBtn}
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </div>
 
-            <div className="flex space-x-3">
+            <div className="flex space-x-3 ">
               {/* Role Filter */}
-              <select
-                value={filters.role || 'all'}
-                onChange={handleRoleChange}
-                className="px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-xl text-gray-300 hover:border-gray-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all min-w-[120px]"
-              >
-                <option value="all">All Roles</option>
-                <option value="frontend">Frontend</option>
-                <option value="backend">Backend</option>
-                <option value="fullstack">Fullstack</option>
-                <option value="design">Design</option>
-                <option value="product manager">Product Manager</option>
-                <option value="data scientist">Data Scientist</option>
-                <option value="devops">DevOps</option>
-                <option value="mobile">Mobile</option>
-              </select>
+              <div className={theme.dropdownContainer}>
+                <select
+                  value={filters.role || 'all'}
+                  onChange={handleRoleChange}
+                  className={`${theme.dropdown} min-w-[120px]`}
+                  style={{ backgroundImage: 'none' }}
+                >
+                  <option value="all">All Roles</option>
+                  <option value="frontend">Frontend Developer</option>
+                  <option value="backend">Backend Developer</option>
+                  <option value="fullstack">Fullstack Developer</option>
+                  <option value="design">Design</option>
+                  <option value="product manager">Product Manager</option>
+                  <option value="data scientist">Data Scientist</option>
+                  <option value="devops">DevOps</option>
+                </select>
+                <ChevronDown className={`w-4 h-4 ${theme.dropdownIcon}`} />
+              </div>
 
               {/* Experience Filter */}
-              <select
-                value={filters.experience || 'all'}
-                onChange={handleExperienceChange}
-                className="px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-xl text-gray-300 hover:border-gray-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all min-w-[140px]"
-              >
-                <option value="all">All Experience</option>
-                <option value="0-1">0-1 years</option>
-                <option value="2-3">2-3 years</option>
-                <option value="4-5">4-5 years</option>
-                <option value="6-8">6-8 years</option>
-                <option value="9-12">9-12 years</option>
-                <option value="13+">13+ years</option>
-              </select>
+              <div className={theme.dropdownContainer}>
+                <select
+                  value={filters.experience || 'all'}
+                  onChange={handleExperienceChange}
+                  className={`${theme.dropdown} min-w-[140px]`}
+                  style={{ backgroundImage: 'none'}}
+                >
+                  <option value="all">All Experience</option>
+                  <option value="0-1">0-1 years</option>
+                  <option value="2-3">2-3 years</option>
+                  <option value="4-5">4-5 years</option>
+                  <option value="6-8">6-8 years</option>
+                  <option value="9-12">9-12 years</option>
+                  <option value="13+">13+ years</option>
+                </select>
+                <ChevronDown className={`w-4 h-4 ${theme.dropdownIcon}`} />
+              </div>
 
               {/* Clear Filters Button */}
               {hasActiveFilters() && (
                 <button
                   onClick={clearFilters}
-                  className="px-4 py-3 bg-red-500/20 text-red-400 border border-red-500/30 rounded-xl hover:bg-red-500/30 hover:text-red-300 transition-all flex items-center space-x-2"
+                  className={theme.clearFiltersBtn}
                 >
                   <X className="w-4 h-4" />
                   <span>Clear</span>
@@ -115,7 +163,7 @@ const FilterBar = () => {
           <div className="flex items-center justify-between sm:justify-end space-x-4">
             {/* Active Filters Count */}
             {hasActiveFilters() && (
-              <div className="flex items-center space-x-2 text-sm text-purple-400">
+              <div className={theme.filterCount}>
                 <Filter className="w-4 h-4" />
                 <span>
                   {[
@@ -128,12 +176,12 @@ const FilterBar = () => {
             )}
 
             {/* View Options */}
-            <div className="flex items-center space-x-2 text-sm text-gray-400">
+            <div className={`flex items-center space-x-2 ${theme.viewText}`}>
               <span>View:</span>
-              <button className="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-lg border border-purple-500/30">
+              <button className={theme.viewButtons.active}>
                 All
               </button>
-              <button className="px-3 py-1 hover:bg-gray-700/50 text-gray-400 hover:text-white rounded-lg transition-all">
+              <button className={theme.viewButtons.inactive}>
                 Recent
               </button>
             </div>

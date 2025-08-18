@@ -7,6 +7,7 @@ const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:3001
 export const useAuthStore = create((set,get) => ({
   isLogin: false,
   isSigningUp: false,
+  isLoggingOut: false, 
   authUser: null,
    isCheckingAuth: true,
 
@@ -49,21 +50,38 @@ export const useAuthStore = create((set,get) => ({
       set({ isLogin: false });
     }
   },
-logout: async () => {
-  try {
-    await axiosInstance.post("/auth/logout"); // or GET depending on your backend
-  } catch (error) {
-    console.error("Logout failed:", error);
-    toast.error("Logout failed");
-  } finally {
-    set({
-      isLogin: false,
-      isSigningUp: false,
-      authUser: null,
-      isCheckingAuth: true
-    });
-    toast.success("Logged out successfully");
-  }
-}
+ logout: async () => {
+    set({ isLoggingOut: true });
+    try {
+      await axiosInstance.post("/auth/logout");
+      set({
+        authUser: null,
+        isLogin: false,
+        isSigningUp: false,
+        isLoggingOut: false,
+        isCheckingAuth: false
+      });
+
+      // Show success message
+      toast.success("Logged out successfully");
+
+    } catch (error) {
+      console.log("Error in logout:", error);
+      set({
+        authUser: null,
+        isLogin: false,
+        isSigningUp: false,
+        isLoggingOut: false,
+        isCheckingAuth: false
+      });
+
+      // Show appropriate message
+      if (error.response?.status === 401) {
+        toast.success("Logged out successfully");
+      } else {
+        toast.error("Logout failed, but you've been logged out locally");
+      }
+    }
+  },
 
 }));
