@@ -49,5 +49,21 @@ export const useAuthStore = create((set,get) => ({
       set({ isLogin: false });
     }
   },
+logout: async () => {
+  try {
+    await axiosInstance.post("/auth/logout"); // or GET depending on your backend
+  } catch (error) {
+    console.error("Logout failed:", error);
+    toast.error("Logout failed");
+  } finally {
+    set({
+      isLogin: false,
+      isSigningUp: false,
+      authUser: null,
+      isCheckingAuth: true
+    });
+    toast.success("Logged out successfully");
+  }
+}
 
 }));

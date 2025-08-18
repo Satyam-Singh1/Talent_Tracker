@@ -1,7 +1,7 @@
-// components/ApplicationModal.jsx
 import React, { useState } from 'react';
 import { useApplicationStore } from '../Store/applicationStore';
-import { X, User, Briefcase, Clock, ExternalLink, Mail, CheckCircle } from 'lucide-react';
+import { X, Loader, User, Briefcase, Clock, Link, Mail, FileText, ChevronDown } from 'lucide-react';
+import SimpleResumeUpload from './SimpleResumeUpload';
 
 const ApplicationModal = ({ application = null, onClose }) => {
   const { createApplication, updateApplication, isCreating } = useApplicationStore();
@@ -12,6 +12,7 @@ const ApplicationModal = ({ application = null, onClose }) => {
     role: application?.role || '',
     yearsOfExperience: application?.yearsOfExperience || 0,
     resumeLink: application?.resumeLink || '',
+    resumeFile: application?.resumeFile || null, 
     email: application?.email || '',
     status: application?.status || 'Applied'
   });
@@ -59,215 +60,215 @@ const ApplicationModal = ({ application = null, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <div className="w-full max-w-md relative group">
-        {/* Modal glow effect */}
-        <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/50 via-cyan-500/50 to-purple-500/50 rounded-3xl blur opacity-25 group-hover:opacity-40 transition-opacity"></div>
-        
-        <div className="relative bg-gray-900/90 backdrop-blur-xl rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
-          {/* Header */}
-          <div className="flex justify-between items-center p-6 border-b border-white/10 bg-gradient-to-r from-purple-500/10 to-cyan-500/10">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-xl border border-purple-500/20">
-                {isEditing ? <User className="w-5 h-5 text-purple-400" /> : <User className="w-5 h-5 text-cyan-400" />}
-              </div>
-              <h2 className="text-xl font-semibold text-white">
-                {isEditing ? 'Edit Application' : 'Add New Application'}
-              </h2>
-            </div>
-            <button
-              onClick={onClose}
-              className="p-2 text-gray-400 hover:text-white hover:bg-gray-800/50 rounded-xl transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+      {/* Background overlay - Fixed positioning and z-index */}
+      <div 
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
 
-          {/* Form */}
-          <div className="p-6 space-y-5">
+      {/* Modal - Properly positioned above backdrop */}
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-hidden bg-gray-800 shadow-2xl rounded-2xl border border-gray-700 z-10">
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-700 bg-gradient-to-r from-purple-900/20 to-pink-900/20">
+          <h2 className="text-xl font-semibold text-white flex items-center">
+            <User className="w-5 h-5 mr-2 text-purple-400" />
+            {isEditing ? 'Edit Application' : 'Add New Application'}
+          </h2>
+          <button
+            onClick={onClose}
+            className="p-2 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-gray-700"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Form - Made scrollable */}
+        <div className="px-6 py-6 max-h-[calc(90vh-120px)] overflow-y-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Candidate Name */}
-            <div>
+            <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-300 mb-2">
+                <User className="w-4 h-4 inline mr-1" />
                 Candidate Name *
               </label>
-              <div className="relative group">
-                <User className="w-5 h-5 text-gray-400 absolute left-4 top-4 group-focus-within:text-purple-400 transition-colors" />
-                <input
-                  type="text"
-                  name="candidateName"
-                  value={formData.candidateName}
-                  onChange={handleChange}
-                  className={`w-full pl-12 pr-4 py-4 bg-gray-800/50 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all backdrop-blur-sm ${
-                    errors.candidateName 
-                      ? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/20' 
-                      : 'border-gray-600/50 focus:border-purple-500/50 focus:ring-purple-500/20'
-                  }`}
-                  placeholder="Enter candidate name"
-                />
-              </div>
+              <input
+                type="text"
+                name="candidateName"
+                value={formData.candidateName}
+                onChange={handleChange}
+                className={`w-full px-4 py-3 bg-gray-700 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all ${
+                  errors.candidateName ? 'border-red-500' : 'border-gray-600'
+                }`}
+                placeholder="Enter candidate name"
+              />
               {errors.candidateName && (
-                <p className="text-red-400 text-sm mt-2 flex items-center">
-                  <X className="w-4 h-4 mr-1" />
-                  {errors.candidateName}
-                </p>
+                <p className="text-red-400 text-sm mt-1">{errors.candidateName}</p>
               )}
             </div>
 
             {/* Role */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
+                <Briefcase className="w-4 h-4 inline mr-1" />
                 Role *
               </label>
-              <div className="relative group">
-                <Briefcase className="w-5 h-5 text-gray-400 absolute left-4 top-4 group-focus-within:text-cyan-400 transition-colors" />
-                <input
-                  type="text"
-                  name="role"
-                  value={formData.role}
-                  onChange={handleChange}
-                  className={`w-full pl-12 pr-4 py-4 bg-gray-800/50 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all backdrop-blur-sm ${
-                    errors.role 
-                      ? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/20' 
-                      : 'border-gray-600/50 focus:border-cyan-500/50 focus:ring-cyan-500/20'
-                  }`}
-                  placeholder="e.g. Software Engineer"
-                />
-              </div>
+              <input
+                type="text"
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                className={`w-full px-4 py-3 bg-gray-700 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all ${
+                  errors.role ? 'border-red-500' : 'border-gray-600'
+                }`}
+                placeholder="e.g. Software Engineer"
+              />
               {errors.role && (
-                <p className="text-red-400 text-sm mt-2 flex items-center">
-                  <X className="w-4 h-4 mr-1" />
-                  {errors.role}
-                </p>
+                <p className="text-red-400 text-sm mt-1">{errors.role}</p>
               )}
             </div>
 
             {/* Years of Experience */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
+                <Clock className="w-4 h-4 inline mr-1" />
                 Years of Experience *
               </label>
-              <div className="relative group">
-                <Clock className="w-5 h-5 text-gray-400 absolute left-4 top-4 group-focus-within:text-green-400 transition-colors" />
-                <input
-                  type="number"
-                  name="yearsOfExperience"
-                  value={formData.yearsOfExperience}
-                  onChange={handleChange}
-                  min="0"
-                  max="50"
-                  className={`w-full pl-12 pr-4 py-4 bg-gray-800/50 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all backdrop-blur-sm ${
-                    errors.yearsOfExperience 
-                      ? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/20' 
-                      : 'border-gray-600/50 focus:border-green-500/50 focus:ring-green-500/20'
-                  }`}
-                />
-              </div>
+              <input
+                type="number"
+                name="yearsOfExperience"
+                value={formData.yearsOfExperience}
+                onChange={handleChange}
+                min="0"
+                max="50"
+                className={`w-full px-4 py-3 bg-gray-700 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all ${
+                  errors.yearsOfExperience ? 'border-red-500' : 'border-gray-600'
+                }`}
+              />
               {errors.yearsOfExperience && (
-                <p className="text-red-400 text-sm mt-2 flex items-center">
-                  <X className="w-4 h-4 mr-1" />
-                  {errors.yearsOfExperience}
-                </p>
-              )}
-            </div>
-
-            {/* Resume Link */}
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                Resume Link *
-              </label>
-              <div className="relative group">
-                <ExternalLink className="w-5 h-5 text-gray-400 absolute left-4 top-4 group-focus-within:text-blue-400 transition-colors" />
-                <input
-                  type="url"
-                  name="resumeLink"
-                  value={formData.resumeLink}
-                  onChange={handleChange}
-                  className={`w-full pl-12 pr-4 py-4 bg-gray-800/50 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all backdrop-blur-sm ${
-                    errors.resumeLink 
-                      ? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/20' 
-                      : 'border-gray-600/50 focus:border-blue-500/50 focus:ring-blue-500/20'
-                  }`}
-                  placeholder="https://..."
-                />
-              </div>
-              {errors.resumeLink && (
-                <p className="text-red-400 text-sm mt-2 flex items-center">
-                  <X className="w-4 h-4 mr-1" />
-                  {errors.resumeLink}
-                </p>
+                <p className="text-red-400 text-sm mt-1">{errors.yearsOfExperience}</p>
               )}
             </div>
 
             {/* Email */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
+                <Mail className="w-4 h-4 inline mr-1" />
                 Email
               </label>
-              <div className="relative group">
-                <Mail className="w-5 h-5 text-gray-400 absolute left-4 top-4 group-focus-within:text-orange-400 transition-colors" />
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-4 bg-gray-800/50 border border-gray-600/50 rounded-xl text-white placeholder-gray-400 focus:border-orange-500/50 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all backdrop-blur-sm"
-                  placeholder="candidate@email.com"
-                />
-              </div>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                placeholder="candidate@email.com"
+              />
             </div>
 
             {/* Status (only for editing) */}
             {isEditing && (
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <ChevronDown className="w-4 h-4 inline mr-1" />
                   Status
                 </label>
-                <div className="relative group">
-                  <CheckCircle className="w-5 h-5 text-gray-400 absolute left-4 top-4 group-focus-within:text-indigo-400 transition-colors" />
-                  <select
-                    name="status"
-                    value={formData.status}
-                    onChange={handleChange}
-                    className="w-full pl-12 pr-4 py-4 bg-gray-800/50 border border-gray-600/50 rounded-xl text-white focus:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all backdrop-blur-sm"
-                  >
-                    <option value="Applied">Applied</option>
-                    <option value="Interview">Interview</option>
-                    <option value="Offer">Offer</option>
-                    <option value="Rejected">Rejected</option>
-                  </select>
-                </div>
+                <select
+                  name="status"
+                  value={formData.status}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                >
+                  <option value="Applied">Applied</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Offer">Offer</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
               </div>
             )}
 
-            {/* Buttons */}
-            <div className="flex space-x-4 pt-6">
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex-1 px-6 py-4 bg-gray-800/50 border border-gray-600/50 text-gray-300 rounded-xl hover:bg-gray-700/50 hover:text-white transition-all backdrop-blur-sm font-medium"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleSubmit}
-                disabled={isCreating}
-                className="flex-1 relative group overflow-hidden px-6 py-4 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-xl opacity-90 group-hover:opacity-100 transition-opacity"></div>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-xl blur group-hover:blur-md transition-all"></div>
-                <span className="relative z-10 text-white flex items-center justify-center">
-                  {isCreating ? (
-                    <div className="flex items-center space-x-2">
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                      <span>Processing...</span>
-                    </div>
-                  ) : (
-                    isEditing ? 'Update Application' : 'Create Application'
-                  )}
-                </span>
-              </button>
+            {/* Resume Link */}
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-gray-300 mb-2">
+                <Link className="w-4 h-4 inline mr-1" />
+                Resume Link *
+              </label>
+              <input
+                type="url"
+                name="resumeLink"
+                value={formData.resumeLink}
+                onChange={handleChange}
+                className={`w-full px-4 py-3 bg-gray-700 border rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all ${
+                  errors.resumeLink ? 'border-red-500' : 'border-gray-600'
+                }`}
+                placeholder="https://drive.google.com/file/..."
+              />
+              {errors.resumeLink && (
+                <p className="text-red-400 text-sm mt-1">{errors.resumeLink}</p>
+              )}
             </div>
+
+            {/* Resume File Upload */}
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-gray-300 mb-2">
+                <FileText className="w-4 h-4 inline mr-1" />
+                Resume File
+              </label>
+              <SimpleResumeUpload
+                currentResume={formData.resumeFile}
+                onResumeChange={(resumeData) => {
+                  console.log('Resume data received:', resumeData); // Debug log
+                  console.log('Resume type:', typeof resumeData); // Debug log
+                  console.log('Is File object:', resumeData instanceof File); // Debug log
+                  setFormData(prev => ({
+                    ...prev,
+                    resumeFile: resumeData
+                  }));
+                }}
+              />
+              <p className="text-xs text-gray-400 mt-2">
+                Upload a resume file (PDF, DOC, DOCX) or provide a link above
+              </p>
+              {/* Debug info */}
+              {formData.resumeFile && (
+                <div className="mt-2 p-2 bg-gray-700/50 rounded text-xs text-gray-400">
+                  <p>Debug: Resume file loaded</p>
+                  <p>Type: {typeof formData.resumeFile}</p>
+                  <p>Name: {formData.resumeFile?.originalName || formData.resumeFile?.name || 'N/A'}</p>
+                  <p>Size: {formData.resumeFile?.size || 'N/A'} bytes</p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Buttons */}
+          <div className="flex items-center justify-end space-x-4 mt-8 pt-6 border-t border-gray-700">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-6 py-3 text-gray-400 hover:text-white transition-colors rounded-xl border border-gray-600 hover:border-gray-500"
+              disabled={isCreating}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={isCreating}
+              className="px-8 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+            >
+              {isCreating ? (
+                <>
+                  <Loader className="w-4 h-4 animate-spin" />
+                  <span>{isEditing ? 'Updating...' : 'Creating...'}</span>
+                </>
+              ) : (
+                <>
+                  <User className="w-4 h-4" />
+                  <span>{isEditing ? 'Update Application' : 'Create Application'}</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>

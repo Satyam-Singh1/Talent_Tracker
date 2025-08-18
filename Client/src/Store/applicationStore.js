@@ -20,10 +20,11 @@ export const useApplicationStore = create((set, get) => ({
   analytics: null,
   isLoading: false,
   isCreating: false,
-  filters: {
-    role: 'all',
-    search: ''
-  },
+ filters: {
+  role: 'all',
+  search: '',
+  experience: 'all' 
+},
 
   // Set filters
   setFilters: (newFilters) => {
@@ -31,45 +32,47 @@ export const useApplicationStore = create((set, get) => ({
   },
 
   // Fetch Kanban data
-  fetchKanbanData: async () => {
-    set({ isLoading: true });
-    try {
-      const { role, search } = get().filters;
-      const params = new URLSearchParams();
-      if (role !== 'all') params.append('role', role);
-      if (search) params.append('search', search);
+fetchKanbanData: async () => {
+  set({ isLoading: true });
+  try {
+    const { role, search, experience } = get().filters;
+    const params = new URLSearchParams();
+    if (role !== 'all') params.append('role', role);
+    if (search) params.append('search', search);
+    if (experience !== 'all') params.append('experience', experience);  // Add this
 
-      const res = await axiosInstance.get(`/applications/kanban?${params}`);
-      set({ 
-        kanbanData: res.data.kanbanData, 
-        counts: res.data.counts 
-      });
-    } catch (error) {
-      console.error("Error fetching kanban data:", error);
-      toast.error("Failed to fetch applications");
-    } finally {
-      set({ isLoading: false });
-    }
-  },
+    const res = await axiosInstance.get(`/applications/kanban?${params}`);
+    set({ 
+      kanbanData: res.data.kanbanData, 
+      counts: res.data.counts 
+    });
+  } catch (error) {
+    console.error("Error fetching kanban data:", error);
+    toast.error("Failed to fetch applications");
+  } finally {
+    set({ isLoading: false });
+  }
+},
 
   // Fetch all applications
-  fetchAllApplications: async () => {
-    set({ isLoading: true });
-    try {
-      const { role, search } = get().filters;
-      const params = new URLSearchParams();
-      if (role !== 'all') params.append('role', role);
-      if (search) params.append('search', search);
+fetchAllApplications: async () => {
+  set({ isLoading: true });
+  try {
+    const { role, search, experience } = get().filters;
+    const params = new URLSearchParams();
+    if (role !== 'all') params.append('role', role);
+    if (search) params.append('search', search);
+    if (experience !== 'all') params.append('experience', experience);  // Add this
 
-      const res = await axiosInstance.get(`/applications?${params}`);
-      set({ applications: res.data });
-    } catch (error) {
-      console.error("Error fetching applications:", error);
-      toast.error("Failed to fetch applications");
-    } finally {
-      set({ isLoading: false });
-    }
-  },
+    const res = await axiosInstance.get(`/applications?${params}`);
+    set({ applications: res.data });
+  } catch (error) {
+    console.error("Error fetching applications:", error);
+    toast.error("Failed to fetch applications");
+  } finally {
+    set({ isLoading: false });
+  }
+},
 
   // Create new application
   createApplication: async (applicationData) => {
@@ -234,27 +237,28 @@ export const useApplicationStore = create((set, get) => ({
   },
 
   // Clear store (for logout)
-  clearStore: () => {
-    set({
-      applications: [],
-      kanbanData: {
-        Applied: [],
-        Interview: [],
-        Offer: [],
-        Rejected: []
-      },
-      counts: {
-        Applied: 0,
-        Interview: 0,
-        Offer: 0,
-        Rejected: 0,
-        total: 0
-      },
-      analytics: null,
-      filters: {
-        role: 'all',
-        search: ''
-      }
-    });
-  }
+clearStore: () => {
+  set({
+    applications: [],
+    kanbanData: {
+      Applied: [],
+      Interview: [],
+      Offer: [],
+      Rejected: []
+    },
+    counts: {
+      Applied: 0,
+      Interview: 0,
+      Offer: 0,
+      Rejected: 0,
+      total: 0
+    },
+    analytics: null,
+    filters: {
+      role: 'all',
+      search: '',
+      experience: 'all'  // Add this
+    }
+  });
+}
 }));

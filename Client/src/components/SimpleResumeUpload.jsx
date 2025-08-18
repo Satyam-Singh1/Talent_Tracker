@@ -46,9 +46,32 @@ const SimpleResumeUpload = ({ currentResume, onResumeChange }) => {
     }
   };
 
-  const viewResume = () => {
+  const viewResume = async () => {
     if (currentResume?.filename) {
-      window.open(`/api/upload/resume/${currentResume.filename}`, '_blank');
+      try {
+        // Get the base URL from your axios instance or define it
+        const baseURL = axiosInstance.defaults.baseURL || 'http://localhost:5000'; // Adjust this to match your backend URL
+        const resumeUrl = `${baseURL}/upload/resume/${currentResume.filename}`;
+        
+        // Option 1: Direct window.open
+        window.open(resumeUrl, '_blank');
+        
+        // Option 2: If direct access doesn't work, fetch and create blob URL
+        // Uncomment below and comment above if needed
+        /*
+        const response = await axiosInstance.get(`/upload/resume/${currentResume.filename}`, {
+          responseType: 'blob'
+        });
+        const blob = new Blob([response.data], { type: response.headers['content-type'] });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+        // Clean up the URL after some time
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        */
+      } catch (error) {
+        console.error('Error viewing resume:', error);
+        toast.error('Failed to open resume');
+      }
     }
   };
 
@@ -68,29 +91,34 @@ const SimpleResumeUpload = ({ currentResume, onResumeChange }) => {
     return (bytes / 1024 / 1024).toFixed(2) + ' MB';
   };
 
-  // Show uploaded resume
+  // Show uploaded resume with updated styling to match your theme
   if (currentResume) {
     return (
-      <div className="border rounded-lg p-4 bg-gray-50">
+      <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-xl p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <File className="w-6 h-6 text-blue-600" />
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg blur opacity-75"></div>
+              <div className="relative bg-gradient-to-r from-blue-500 to-purple-500 p-2 rounded-lg border border-white/10">
+                <File className="w-5 h-5 text-white" />
+              </div>
+            </div>
             <div>
-              <p className="font-medium text-gray-900">{currentResume.originalName}</p>
-              <p className="text-sm text-gray-500">{formatFileSize(currentResume.size)}</p>
+              <p className="font-medium text-white">{currentResume.originalName}</p>
+              <p className="text-sm text-gray-400">{formatFileSize(currentResume.size)}</p>
             </div>
           </div>
           <div className="flex space-x-2">
             <button
               onClick={viewResume}
-              className="p-2 text-blue-600 hover:bg-blue-50 rounded-md"
+              className="p-2 text-blue-400 hover:text-blue-300 hover:bg-gray-700/50 rounded-lg transition-colors border border-gray-600/50"
               title="View Resume"
             >
               <Eye className="w-4 h-4" />
             </button>
             <button
               onClick={deleteResume}
-              className="p-2 text-red-600 hover:bg-red-50 rounded-md"
+              className="p-2 text-red-400 hover:text-red-300 hover:bg-gray-700/50 rounded-lg transition-colors border border-gray-600/50"
               title="Remove Resume"
             >
               <X className="w-4 h-4" />
@@ -101,20 +129,20 @@ const SimpleResumeUpload = ({ currentResume, onResumeChange }) => {
     );
   }
 
-  // Show upload area
+  // Show upload area with updated styling
   return (
-    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-gray-400 transition-colors">
+    <div className="border-2 border-dashed border-gray-600/50 rounded-xl p-6 text-center hover:border-gray-500/50 transition-colors bg-gray-800/20">
       {uploading ? (
         <div className="flex flex-col items-center space-y-2">
-          <Loader className="w-8 h-8 animate-spin text-blue-600" />
-          <p className="text-gray-600">Uploading...</p>
+          <Loader className="w-8 h-8 animate-spin text-purple-400" />
+          <p className="text-gray-300">Uploading...</p>
         </div>
       ) : (
         <div className="space-y-3">
           <Upload className="mx-auto h-10 w-10 text-gray-400" />
           <div>
-            <p className="font-medium text-gray-900">Upload Resume</p>
-            <p className="text-sm text-gray-500">PDF, DOC, DOCX up to 5MB</p>
+            <p className="font-medium text-white">Upload Resume</p>
+            <p className="text-sm text-gray-400">PDF, DOC, DOCX up to 5MB</p>
           </div>
           <label className="cursor-pointer">
             <input
@@ -124,7 +152,7 @@ const SimpleResumeUpload = ({ currentResume, onResumeChange }) => {
               onChange={handleFileSelect}
               disabled={uploading}
             />
-            <span className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
+            <span className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-cyan-500 text-white rounded-lg hover:from-purple-600 hover:to-cyan-600 transition-all shadow-lg shadow-purple-500/25">
               <Upload className="w-4 h-4 mr-2" />
               Choose File
             </span>
