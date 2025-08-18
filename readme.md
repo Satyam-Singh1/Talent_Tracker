@@ -592,12 +592,11 @@ Complete walkthrough featuring:
 - 📱 Mobile responsive design
 - 📁 File upload and validation
 
-👉 [Watch Full Demo](https://github.com/SatyamSingh1/Talent_Tracker/raw/main/Video_ATS.mp4)) 🎬  
+👉 [Watch Full Demo](https://github.com/Satya-mSingh1/Talent_Tracker/main/Video_ATS.mp4)) 🎬  
 
 ---
 
-## 📄 License
+### 🔗 Author  
+- 👤 **Name**: Satyam Singh  
+- 📧 **Email**: satyam.22scse1012135@galgotiasuniversity.edu.in  
 
-**📜 MIT © 2025 Your Name**
-
-**Built with ❤️ using the MERN Stack** 🚀
