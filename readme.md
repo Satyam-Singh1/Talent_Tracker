@@ -231,22 +231,5 @@ We welcome contributions to Talent Tracker! Please follow these guidelines:
 - File uploads are scanned and restricted by type
 - Regular security audits and dependency updates
 
-## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Contact
-
-**Developer**: Satyam Singh  
-**GitHub**: [@Satyam-Singh1](https://github.com/Satyam-Singh1)  
-**Project Link**: [https://github.com/Satyam-Singh1/Talent_Tracker](https://github.com/Satyam-Singh1/Talent_Tracker)
-
-## Acknowledgments
-
-- Thanks to all contributors who helped build this project
-- Inspired by modern recruitment management needs
-- Built with love for the HR and recruitment community
-
----
-
-**Made with ❤️ for better talent management**
