@@ -556,7 +556,7 @@ Complete walkthrough featuring:
 - 📱 Mobile responsive design
 - 📁 File upload and validation
 
-👉 [Watch Full Demo](https://github.com/Satyam-Singh1/Talent_Tracker/blob/main/Video_ATS.mp4) 🎬  
+👉 [Watch Full Demo](https://drive.google.com/file/d/1pBoLNyzX_Mtjr861Da9AbezyvCeTLylX/view?usp=drivesdk) 🎬  
 
 ---
 
