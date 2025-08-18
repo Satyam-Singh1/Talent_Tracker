@@ -72,7 +72,7 @@ const LoginPage = () => {
       if (isLogin) {
         await login(formData);
       } else {
-        await signup(formData); 
+        await signup(formData);
       }
     } catch (error) {
       console.error("Auth error:", error);
@@ -124,7 +124,7 @@ const LoginPage = () => {
         </div>
 
         {/* Features */}
-        <div className="space-y-6">
+        <div className="space-y-6 flex mt-2">
           <div className="flex items-center space-x-4 group cursor-pointer">
             <div className="p-3 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-xl border border-purple-500/20 group-hover:border-purple-500/40 transition-colors">
               <Zap className="w-6 h-6 text-purple-400" />
@@ -162,27 +162,25 @@ const LoginPage = () => {
           <div className="relative group">
             {/* Card glow effect */}
             <div className="absolute -inset-1 bg-gradient-to-r from-purple-600/50 via-cyan-600/50 to-purple-600/50 rounded-3xl blur opacity-25 group-hover:opacity-40 transition-opacity"></div>
-            
+
             <div className="relative bg-gray-900/40 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/10">
               {/* Toggle */}
               <div className="flex mb-8 bg-gray-800/50 rounded-2xl p-1 border border-gray-700/50">
                 <button
                   onClick={() => setIsLogin(true)}
-                  className={`flex-1 py-3 px-6 rounded-xl text-sm font-semibold transition-all duration-300 ${
-                    isLogin 
-                      ? 'bg-gradient-to-r from-purple-500 to-cyan-500 text-white shadow-lg shadow-purple-500/25' 
-                      : 'text-gray-400 hover:text-white'
-                  }`}
+                  className={`flex-1 py-3 px-6 rounded-xl text-sm font-semibold transition-all duration-300 ${isLogin
+                    ? 'bg-gradient-to-r from-purple-500 to-cyan-500 text-white shadow-lg shadow-purple-500/25'
+                    : 'text-gray-400 hover:text-white'
+                    }`}
                 >
                   Sign In
                 </button>
                 <button
                   onClick={() => setIsLogin(false)}
-                  className={`flex-1 py-3 px-6 rounded-xl text-sm font-semibold transition-all duration-300 ${
-                    !isLogin 
-                      ? 'bg-gradient-to-r from-purple-500 to-cyan-500 text-white shadow-lg shadow-purple-500/25' 
-                      : 'text-gray-400 hover:text-white'
-                  }`}
+                  className={`flex-1 py-3 px-6 rounded-xl text-sm font-semibold transition-all duration-300 ${!isLogin
+                    ? 'bg-gradient-to-r from-purple-500 to-cyan-500 text-white shadow-lg shadow-purple-500/25'
+                    : 'text-gray-400 hover:text-white'
+                    }`}
                 >
                   Sign Up
                 </button>
