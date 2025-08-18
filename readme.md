@@ -294,14 +294,14 @@ erDiagram
 ### 1) 📥 Clone Repository
 
 ```bash
-git clone https://github.com/<your-username>/talent-tracker.git  
+git clone https://github.com/Satyam-Singh1/talent-tracker.git  
 cd talent-tracker
 ```
 
 ### 2) ⚙️ Backend Setup
 
 ```bash
-cd backend  
+cd server 
 npm install  
   
 # 🔧 Create environment file  
@@ -312,12 +312,8 @@ touch .env
 ### 3) 🌐 Frontend Setup
 
 ```bash
-cd frontend  
+cd client  
 npm install  
-  
-# 🔧 Create environment file  
-touch .env.local  
-# Add your environment variables
 ```
 
 ### 4) 💾 Database Setup
@@ -331,16 +327,16 @@ touch .env.local
 **⚙️ Backend (Terminal 1):**
 
 ```bash
-cd backend  
-npm run dev  
+cd server  
+node start  
 # 🌐 Server starts on http://localhost:5000
 ```
 
 **🌐 Frontend (Terminal 2):**
 
 ```bash
-cd frontend  
-npm start  
+cd client  
+npm start 
 # 🖥️ App opens on http://localhost:3000
 ```
 
@@ -375,18 +371,6 @@ FILE_UPLOAD_PATH=./uploads
 BCRYPT_ROUNDS=12
 ```
 
-### 🌐 Frontend (.env.local)
-
-```bash
-# ⚡ API Configuration  
-REACT_APP_API_URL=http://localhost:5000/api  
-REACT_APP_ENV=development  
-  
-# 🚀 Optional: Feature flags  
-REACT_APP_ENABLE_ANALYTICS=true  
-REACT_APP_MAX_FILE_SIZE=5MB
-```
-
 ---
 
 ## 📜 Scripts
@@ -410,8 +394,8 @@ REACT_APP_MAX_FILE_SIZE=5MB
 ```json
 {  
   "scripts": {  
-    "dev": "nodemon server.js",  
-    "start": "node server.js",  
+    "dev": "nodemon index.js",  
+    "start": "node index.js",  
     "seed": "node scripts/seed.js",  
     "test": "jest",  
     "test:watch": "jest --watch"  
@@ -465,16 +449,6 @@ REACT_APP_MAX_FILE_SIZE=5MB
 | **express-validator** | ^6.15.0 | ✅ Input validation middleware |
 | **helmet** | ^6.1.5 | 🛡️ Security header middleware |
 | **morgan** | ^1.10.0 | 📊 HTTP request logging |
-
-### 🛠️ Development Dependencies
-
-| Library | Version | Purpose |
-|---------|---------|---------|
-| **nodemon** | ^2.0.22 | 🔄 Development server auto-restart |
-| **concurrently** | ^7.6.0 | ⚡ Run multiple npm scripts |
-| **jest** | ^29.5.0 | 🧪 JavaScript testing framework |
-| **supertest** | ^6.3.3 | 🔬 HTTP assertion testing |
-
 ---
 
 ## 🔒 Authentication & Security
@@ -524,7 +498,7 @@ REACT_APP_MAX_FILE_SIZE=5MB
 
 ```
 📂 talent-tracker/  
-├── 📂 backend/                     # ⚙️ Node.js + Express API  
+├── 📂 server/                     # ⚙️ Node.js + Express API  
 │   ├── 📂 controllers/  
 │   │   ├── 🔐 authController.js  
 │   │   ├── 📝 applicationController.js  
@@ -546,7 +520,7 @@ REACT_APP_MAX_FILE_SIZE=5MB
 │   │   └── ✅ validation.js  
 │   ├── ⚙️ server.js               # Express app entry point  
 │   └── 📦 package.json  
-├── 📂 frontend/                    # 🌐 React application  
+├── 📂 client/                    # 🌐 React application  
 │   ├── 📂 public/  
 │   │   ├── 🌐 index.html  
 │   │   └── 🎯 favicon.ico  
@@ -618,11 +592,7 @@ Complete walkthrough featuring:
 - 📱 Mobile responsive design
 - 📁 File upload and validation
 
-**🌟 Live Demo:** https://talent-tracker-demo.vercel.app
-
-**🔑 Demo Credentials:**
-- **Email:** demo@talenttracker.com
-- **Password:** demo123
+👉 [Watch Full Demo](https://your-demo-video-link.com) 🎬  
 
 ---
 
