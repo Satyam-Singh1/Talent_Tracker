@@ -1,232 +1,208 @@
 # Talent Tracker
 
-A comprehensive talent management and recruitment tracking system designed to streamline the hiring process and manage candidate information efficiently.
+Talent Tracker is a **web-based recruitment and talent management system** designed to streamline the hiring pipeline for HR teams and recruiters. It provides candidate tracking, interview scheduling, resume management, analytics, and collaboration tools in one unified platform.
 
-## Overview
+---
 
-Talent Tracker is a web-based application that helps HR teams and recruiters manage their talent pipeline, track candidate progress through various stages of the hiring process, and maintain organized records of potential hires.
+## 📌 Project Overview
 
-## Features
+Recruitment involves multiple moving parts—candidate sourcing, application tracking, interviews, communication, and final onboarding. Managing this manually or across different tools often leads to inefficiency.
 
-- **Candidate Management**: Add, edit, and organize candidate profiles with detailed information
-- **Application Tracking**: Monitor candidates through different stages of the recruitment process
-- **Interview Scheduling**: Coordinate and schedule interviews with candidates and hiring managers
-- **Resume Management**: Upload, store, and review candidate resumes and documents
-- **Search & Filter**: Advanced search capabilities to find candidates based on skills, experience, and criteria
-- **Dashboard Analytics**: Visual insights into recruitment metrics and pipeline status
-- **Team Collaboration**: Multi-user support for HR teams and hiring managers
-- **Notification System**: Automated alerts for important recruitment milestones
+**Talent Tracker solves this problem by:**
+- Offering a centralized candidate management system  
+- Automating repetitive recruitment workflows  
+- Enabling team collaboration through a shared platform  
+- Providing dashboards & analytics for data-driven hiring decisions  
 
-## Technology Stack
+---
 
-- **Frontend**: HTML, CSS, JavaScript,ReactJS
-- **Backend**: Node.js,Espress.js
-- **Database**: MongoDB
-- **Authentication**:JWT Auth
+## 🏗️ System Architecture
 
-## Installation
+The project follows a **MERN (MongoDB, Express, React, Node.js) stack architecture**:
 
-### Prerequisites
+scss
+Copy
+Edit
+           ┌─────────────────────────┐
+           │        Frontend          │
+           │ React.js + Tailwind CSS  │
+           └─────────────┬───────────┘
+                         │ REST API
+           ┌─────────────▼───────────┐
+           │        Backend           │
+           │ Node.js + Express.js     │
+           └─────────────┬───────────┘
+                         │
+           ┌─────────────▼───────────┐
+           │        Database          │
+           │ MongoDB (Mongoose ORM)   │
+           └─────────────────────────┘
+pgsql
+Copy
+Edit
 
-- Node.js 16.0 or higher
-- npm or yarn package manager
--MongoDB
-- Git
+- **Frontend (React.js)**: Interactive UI for recruiters & HR teams  
+- **Backend (Express.js)**: RESTful API handling authentication, candidate/job management, scheduling  
+- **Database (MongoDB)**: Stores candidate details, job postings, interview data, and user accounts  
+- **Authentication (JWT)**: Secure login and authorization  
 
-### Setup Instructions
+---
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Satyam-Singh1/Talent_Tracker.git
-   cd Talent_Tracker
-   ```
+## 🗂️ Database Schema
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+### 1. **User Schema**
+Stores HR/Admin accounts for authentication & role-based access.
+json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "hashed_password",
+  "role": "admin | recruiter",
+  "createdAt": "2025-08-18T12:34:56Z"
+}
+2. Candidate Schema
+Tracks all candidate details and progress in the hiring pipeline.
 
-3. **Environment Configuration**
-   ```bash
-   # Copy environment template
-   cp .env.example .env
-   
-   # Edit environment variables
-   nano .env
-   ```
+json
+Copy
+Edit
+{
+  "name": "Jane Smith",
+  "email": "jane@example.com",
+  "phone": "+91 9876543210",
+  "skills": ["React", "Node.js"],
+  "resumeUrl": "uploads/resume.pdf",
+  "status": "applied | interview | offered | hired | rejected",
+  "jobId": "reference to Job",
+  "createdAt": "2025-08-18T12:34:56Z"
+}
+3. Job Schema
+Represents job openings and requirements.
 
-4. **Database Setup**
-   ```bash
-   # Run database migrations (if applicable)
-   npm run migrate
-   
-   # Seed initial data (if applicable)
-   npm run seed
-   ```
+json
+Copy
+Edit
+{
+  "title": "Frontend Developer",
+  "description": "Responsible for building UI components",
+  "department": "Engineering",
+  "location": "Remote",
+  "createdBy": "User reference",
+  "createdAt": "2025-08-18T12:34:56Z"
+}
+4. Interview Schema
+Schedules and tracks interviews.
 
-5. **Start the application**
-   ```bash
-   # Development mode
-   npm run dev
-   
-   # Production mode
-   npm start
-   ```
+json
+Copy
+Edit
+{
+  "candidateId": "reference to Candidate",
+  "interviewer": "User reference",
+  "date": "2025-08-20T10:00:00Z",
+  "status": "scheduled | completed | canceled",
+  "feedback": "Strong technical skills"
+}
+⚙️ Setup Instructions
+1. Clone Repository
+bash
+Copy
+Edit
+git clone https://github.com/Satyam-Singh1/Talent_Tracker.git
+cd Talent_Tracker
+2. Install Dependencies
+bash
+Copy
+Edit
+npm install
+3. Configure Environment Variables
+Create a .env file in the root directory:
 
-The application will be available at `http://localhost:3000` (or your configured port).
-
-## Usage
-
-### Getting Started
-
-1. **Create an Account**: Register as an HR administrator or recruiter
-2. **Add Candidates**: Import candidate data or add profiles manually
-3. **Set Up Pipeline**: Configure your recruitment stages (Applied, Screening, Interview, etc.)
-4. **Track Progress**: Move candidates through different stages of your hiring process
-5. **Schedule Interviews**: Coordinate meetings with candidates and hiring teams
-6. **Generate Reports**: View analytics and recruitment metrics
-
-### Key Workflows
-
-**Adding a New Candidate:**
-1. Navigate to "Add Candidate" section
-2. Fill in candidate details (name, email, phone, resume)
-3. Assign to appropriate job position
-4. Set initial status and stage
-
-**Managing Interview Process:**
-1. Select candidate from dashboard
-2. Schedule interview slots
-3. Add interview feedback and notes
-4. Update candidate status based on results
-
-## API Documentation
-
-If your project includes an API, provide endpoint documentation:
-
-### Candidates
-
-- `GET /api/candidates` - Retrieve all candidates
-- `POST /api/candidates` - Create new candidate
-- `GET /api/candidates/:id` - Get specific candidate
-- `PUT /api/candidates/:id` - Update candidate information
-- `DELETE /api/candidates/:id` - Remove candidate
-
-### Jobs
-
-- `GET /api/jobs` - Retrieve all job postings
-- `POST /api/jobs` - Create new job posting
-- `GET /api/jobs/:id` - Get specific job details
-
-## Configuration
-
-### Environment Variables
-
-Create a `.env` file in the root directory:
-
-```env
-# Database Configuration
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=talent_tracker
-DB_USER=your_username
-DB_PASSWORD=your_password
-
-# Application Settings
+ini
+Copy
+Edit
 PORT=3000
 NODE_ENV=development
 
-# Email Configuration (for notifications)
+# MongoDB
+DB_URI=mongodb://localhost:27017/talent_tracker
+
+# JWT
+JWT_SECRET=your_secret_key
+
+# Email (for notifications)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your_email@gmail.com
 SMTP_PASS=your_app_password
-```
+4. Run the Application
+Development Mode
+bash
+Copy
+Edit
+npm run dev
+Production Mode
+bash
+Copy
+Edit
+npm start
+Visit: http://localhost:3000
 
-## Testing
+🚀 Deployment Instructions
+Deploying Backend (Node.js + Express)
+Push code to GitHub
 
-Run the test suite:
+Choose a deployment platform:
 
-```bash
-# Run all tests
-npm test
+Heroku (simple setup for Express apps)
 
-# Run tests with coverage
-npm run test:coverage
+Render or Railway (free tiers available)
 
-# Run specific test file
-npm test -- --grep "candidate management"
-```
+AWS / Azure / GCP for production-grade deployment
 
-## Contributing
+Set environment variables on hosting provider
 
-We welcome contributions to Talent Tracker! Please follow these guidelines:
+Connect to a managed MongoDB (MongoDB Atlas recommended)
 
-1. **Fork the repository**
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/new-feature-name
-   ```
-3. **Make your changes** and ensure tests pass
-4. **Commit with clear messages**
-   ```bash
-   git commit -m "Add: new candidate filtering feature"
-   ```
-5. **Push to your fork**
-   ```bash
-   git push origin feature/new-feature-name
-   ```
-6. **Submit a Pull Request**
+Deploying Frontend (React.js)
+Build the React app:
 
-### Code Standards
+bash
+Copy
+Edit
+cd client
+npm run build
+Deploy build folder to:
 
-- Follow existing code style and conventions
-- Write clear, descriptive commit messages
-- Add tests for new features
-- Update documentation as needed
+Vercel or Netlify (recommended for React apps)
 
-## Roadmap
+GitHub Pages (for static hosting)
 
-### Upcoming Features
+Set backend API URL in .env.production file
 
-- [ ] Advanced analytics and reporting dashboard
-- [ ] Integration with job boards (LinkedIn, Indeed)
-- [ ] Automated candidate screening
-- [ ] Mobile application
-- [ ] AI-powered candidate matching
-- [ ] Video interview integration
-- [ ] Bulk import/export functionality
+Database (MongoDB)
+Use MongoDB Atlas (cloud-hosted DB)
 
-### Version History
+Update DB_URI in .env with your Atlas connection string
 
-- **v1.0.0** - Initial release with core candidate management
+🔒 Security Considerations
+Passwords stored securely using bcrypt
 
-## Troubleshooting
+JWT tokens for stateless authentication
 
-### Common Issues
+File uploads restricted by size/type
 
-**Database Connection Error**
-- Verify database credentials in `.env` file
-- Ensure database server is running
-- Check network connectivity
+Regular dependency updates to patch vulnerabilities
 
-**Authentication Issues**
-- Clear browser cache and cookies
-- Verify JWT token configuration
-- Check user permissions
+📈 Future Enhancements
+AI-powered candidate-job matching
 
-**File Upload Problems**
-- Ensure upload directory has write permissions
-- Check file size limits in configuration
-- Verify supported file formats
+Integration with LinkedIn & job boards
 
-## Security
+Mobile application (React Native)
 
-- All user inputs are sanitized and validated
-- Passwords are hashed using bcrypt
-- JWT tokens for secure authentication
-- File uploads are scanned and restricted by type
-- Regular security audits and dependency updates
+Video interview support
 
-
-
+📬 Contact
+Maintainer: Satyam Singh
+Project Repo: Talent Tracker
