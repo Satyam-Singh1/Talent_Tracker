@@ -181,107 +181,6 @@ db.applications.createIndex({
 })
 ```
 
-### 📊 Analytics Aggregation Pipelines:
-
-- **📈 Stage counts:** $group by status field
-- **💼 Role distribution:** $group by role field  
-- **🎯 Experience stats:** $group with $avg, $min, $max operations
-- **⏰ Timeline data:** $group by date ranges with $dateToString
-
-### 📊 Mermaid ER Diagram:
-
-```mermaid
-erDiagram  
-  USER ||--o{ APPLICATION : creates  
-  USER {  
-    ObjectId _id  
-    string firstName  
-    string lastName  
-    string email  
-    string phone  
-    string company  
-    string role  
-    string password  
-    Date createdAt  
-    Date updatedAt  
-  }  
-  APPLICATION {  
-    ObjectId _id  
-    string candidateName  
-    string role  
-    number yearsOfExperience  
-    string resumeLink  
-    object resumeFile  
-    string status  
-    string email  
-    ObjectId createdBy  
-    Date createdAt  
-    Date updatedAt  
-  }
-```
-
----
-
-## 🖥️ Screens / UX
-
-**🏠 HomePage:** Modern header with gradient brand logo, tab switcher (Kanban/Analytics), dark/light mode toggle, add application CTA
-
-**📋 Kanban Board:** Four responsive columns with drag-and-drop, beautiful card designs, smooth animations
-
-**📊 Analytics Dashboard:** Interactive charts with Recharts, KPI cards, responsive grid layout
-
-**🔍 Filter Bar:** Advanced search with role filter, experience range, status filter, and text search
-
-**➕ Application Modal:** Comprehensive form with validation, file upload, and error handling
-
-**🔐 Auth Pages:** Clean login/signup with form validation and loading states
-
-**🎨 Theme System:** Seamless dark/light mode with custom gradients and glassmorphism effects
-
----
-
-## ⚡ API Design
-
-### 🔐 Authentication Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| **POST** | `/api/auth/register` | 👤 Create new user account |
-| **POST** | `/api/auth/login` | 🔑 Authenticate user, return JWT |
-| **GET** | `/api/auth/me` | 👤 Get current user profile (protected) |
-| **POST** | `/api/auth/logout` | 🚪 Invalidate user session |
-
-### 📝 Application Management
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| **GET** | `/api/applications` | 📋 List applications with filters |
-| **POST** | `/api/applications` | ➕ Create new application |
-| **PUT** | `/api/applications/:id` | ✏️ Update existing application |
-| **DELETE** | `/api/applications/:id` | 🗑️ Remove application |
-| **PATCH** | `/api/applications/:id/status` | 🔄 Update application status (drag & drop) |
-| **GET** | `/api/applications/:id` | 🔍 Get single application details |
-
-### 📊 Analytics & Reporting
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| **GET** | `/api/analytics/dashboard` | 📊 Complete dashboard data |
-| **GET** | `/api/analytics/stage-distribution` | 📈 Applications per status |
-| **GET** | `/api/analytics/role-distribution` | 💼 Applications per role |
-| **GET** | `/api/analytics/experience-stats` | 🎯 Experience level analytics |
-| **GET** | `/api/analytics/timeline` | ⏰ Application trends over time |
-
-### 📁 File Management
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| **POST** | `/api/upload/resume` | 📎 Upload resume file (multipart/form-data) |
-| **GET** | `/api/files/:filename` | 📄 Serve uploaded files |
-
-> **🔒 All application and analytics endpoints require Authorization: Bearer <JWT_TOKEN> header.**
-
----
 
 ## 🛠️ Setup (Local)
 
@@ -372,52 +271,6 @@ BCRYPT_ROUNDS=12
 ```
 
 ---
-
-## 📜 Scripts
-
-### 📦 Root Package.json
-
-```json
-{  
-  "scripts": {  
-    "dev": "concurrently \"npm run server\" \"npm run client\"",  
-    "server": "cd backend && npm run dev",  
-    "client": "cd frontend && npm start",  
-    "build": "cd frontend && npm run build",  
-    "install-deps": "cd backend && npm install && cd ../frontend && npm install"  
-  }  
-}
-```
-
-### ⚙️ Backend Scripts
-
-```json
-{  
-  "scripts": {  
-    "dev": "nodemon index.js",  
-    "start": "node index.js",  
-    "seed": "node scripts/seed.js",  
-    "test": "jest",  
-    "test:watch": "jest --watch"  
-  }  
-}
-```
-
-### 🌐 Frontend Scripts
-
-```json
-{  
-  "scripts": {  
-    "start": "react-scripts start",  
-    "build": "react-scripts build",  
-    "test": "react-scripts test",  
-    "eject": "react-scripts eject"  
-  }  
-}
-```
-
----
-
 ## 📚 Libraries Used
 
 ### 🌐 Frontend Dependencies
@@ -492,6 +345,111 @@ BCRYPT_ROUNDS=12
 }
 ```
 
+## 📜 Scripts
+
+### 📦 Root Package.json
+
+```json
+{  
+  "scripts": {  
+    "dev": "concurrently \"npm run server\" \"npm run client\"",  
+    "server": "cd backend && npm run dev",  
+    "client": "cd frontend && npm start",  
+    "build": "cd frontend && npm run build",  
+    "install-deps": "cd backend && npm install && cd ../frontend && npm install"  
+  }  
+}
+```
+
+### ⚙️ Backend Scripts
+
+```json
+{  
+  "scripts": {  
+    "dev": "nodemon index.js",  
+    "start": "node index.js",  
+    "seed": "node scripts/seed.js",  
+    "test": "jest",  
+    "test:watch": "jest --watch"  
+  }  
+}
+```
+
+### 🌐 Frontend Scripts
+
+```json
+{  
+  "scripts": {  
+    "start": "react-scripts start",  
+    "build": "react-scripts build",  
+    "test": "react-scripts test",  
+    "eject": "react-scripts eject"  
+  }  
+}
+```
+---
+
+## 🖥️ Screens / UX
+
+**🏠 HomePage:** Modern header with gradient brand logo, tab switcher (Kanban/Analytics), dark/light mode toggle, add application CTA
+
+**📋 Kanban Board:** Four responsive columns with drag-and-drop, beautiful card designs, smooth animations
+
+**📊 Analytics Dashboard:** Interactive charts with Recharts, KPI cards, responsive grid layout
+
+**🔍 Filter Bar:** Advanced search with role filter, experience range, status filter, and text search
+
+**➕ Application Modal:** Comprehensive form with validation, file upload, and error handling
+
+**🔐 Auth Pages:** Clean login/signup with form validation and loading states
+
+**🎨 Theme System:** Seamless dark/light mode with custom gradients and glassmorphism effects
+
+---
+
+## ⚡ API Design
+
+### 🔐 Authentication Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| **POST** | `/api/auth/register` | 👤 Create new user account |
+| **POST** | `/api/auth/login` | 🔑 Authenticate user, return JWT |
+| **GET** | `/api/auth/me` | 👤 Get current user profile (protected) |
+| **POST** | `/api/auth/logout` | 🚪 Invalidate user session |
+
+### 📝 Application Management
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| **GET** | `/api/applications` | 📋 List applications with filters |
+| **POST** | `/api/applications` | ➕ Create new application |
+| **PUT** | `/api/applications/:id` | ✏️ Update existing application |
+| **DELETE** | `/api/applications/:id` | 🗑️ Remove application |
+| **PATCH** | `/api/applications/:id/status` | 🔄 Update application status (drag & drop) |
+| **GET** | `/api/applications/:id` | 🔍 Get single application details |
+
+### 📊 Analytics & Reporting
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| **GET** | `/api/analytics/dashboard` | 📊 Complete dashboard data |
+| **GET** | `/api/analytics/stage-distribution` | 📈 Applications per status |
+| **GET** | `/api/analytics/role-distribution` | 💼 Applications per role |
+| **GET** | `/api/analytics/experience-stats` | 🎯 Experience level analytics |
+| **GET** | `/api/analytics/timeline` | ⏰ Application trends over time |
+
+### 📁 File Management
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| **POST** | `/api/upload/resume` | 📎 Upload resume file (multipart/form-data) |
+| **GET** | `/api/files/:filename` | 📄 Serve uploaded files |
+
+> **🔒 All application and analytics endpoints require Authorization: Bearer <JWT_TOKEN> header.**
+
+---
+
 ---
 
 ## 📁 Project Structure
@@ -550,6 +508,12 @@ BCRYPT_ROUNDS=12
 ├── 📖 README.md  
 └── 📦 package.json                # Root package.json
 ```
+### 📊 Analytics Aggregation Pipelines:
+
+- **📈 Stage counts:** $group by status field
+- **💼 Role distribution:** $group by role field  
+- **🎯 Experience stats:** $group with $avg, $min, $max operations
+- **⏰ Timeline data:** $group by date ranges with $dateToString
 
 ---
 
@@ -592,7 +556,7 @@ Complete walkthrough featuring:
 - 📱 Mobile responsive design
 - 📁 File upload and validation
 
-👉 [Watch Full Demo](https://github.com/Satya-mSingh1/Talent_Tracker/main/Video_ATS.mp4)) 🎬  
+👉 [Watch Full Demo](https://github.com/Satyam-Singh1/Talent_Tracker/blob/main/Video_ATS.mp4) 🎬  
 
 ---
 
