@@ -19,19 +19,18 @@ Talent Tracker is a web-based application that helps HR teams and recruiters man
 
 ## Technology Stack
 
-- **Frontend**: HTML, CSS, JavaScript
-- **Backend**: [Specify your backend technology - Node.js, Python, etc.]
-- **Database**: [Specify your database - MongoDB, MySQL, PostgreSQL, etc.]
-- **Authentication**: [Specify auth method if implemented]
+- **Frontend**: HTML, CSS, JavaScript,ReactJS
+- **Backend**: Node.js,Espress.js
+- **Database**: MongoDB
+- **Authentication**:JWT Auth
 
 ## Installation
 
 ### Prerequisites
 
-- [List your specific requirements, for example:]
 - Node.js 16.0 or higher
 - npm or yarn package manager
-- [Database system you're using]
+-MongoDB
 - Git
 
 ### Setup Instructions
@@ -201,8 +200,6 @@ We welcome contributions to Talent Tracker! Please follow these guidelines:
 ### Version History
 
 - **v1.0.0** - Initial release with core candidate management
-- **v0.9.0** - Beta release with basic tracking features
-- **v0.5.0** - Alpha release with MVP functionality
 
 ## Troubleshooting
 
