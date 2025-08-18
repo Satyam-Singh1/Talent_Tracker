@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { useApplicationStore } from '../Store/applicationStore.js';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
@@ -9,19 +9,69 @@ import {
 } from 'lucide-react';
 
 const AnalyticsDashboard = () => {
-  // Mock data since we don't have the actual store
   const [isLoading, setIsLoading] = useState(false);
   const [exportStatus, setExportStatus] = useState({ type: '', loading: false });
+  const [lastUpdated, setLastUpdated] = useState(new Date());
   const dashboardRef = useRef(null);
+  const previousDataRef = useRef(null);
 
   const { counts, analytics, fetchAnalytics } = useApplicationStore();
+
+  // Function to refresh analytics data
+  const refreshAnalytics = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      await fetchAnalytics();
+      setLastUpdated(new Date());
+    } catch (error) {
+      console.error('Failed to refresh analytics:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [fetchAnalytics]);
+
+  // Check for data changes and refresh if needed
+  useEffect(() => {
+    const currentData = JSON.stringify({ counts, analytics });
+    
+    if (previousDataRef.current && previousDataRef.current !== currentData) {
+      // Data has changed, update last updated time
+      setLastUpdated(new Date());
+    }
+    
+    previousDataRef.current = currentData;
+  }, [counts, analytics]);
+
+  // Subscribe to store changes for real-time updates
+  useEffect(() => {
+    // If your store has a subscription method, use it here
+    // Otherwise, this effect will run whenever counts or analytics change
+    const unsubscribe = useApplicationStore.subscribe ? 
+      useApplicationStore.subscribe((state, prevState) => {
+        // Check if relevant data has changed
+        if (
+          state.counts !== prevState.counts || 
+          state.analytics !== prevState.analytics
+        ) {
+          refreshAnalytics();
+        }
+      }) : null;
+
+    // Initial load
+    if (!analytics) {
+      refreshAnalytics();
+    }
+
+    return () => {
+      if (unsubscribe) unsubscribe();
+    };
+  }, [refreshAnalytics, analytics]);
 
   // Export functions with proper error handling and status updates
   const exportToPNG = async () => {
     setExportStatus({ type: 'png', loading: true });
     
     try {
-     
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // Create a simple text-based export as fallback
@@ -190,11 +240,19 @@ ${analytics.roleDistribution.slice(0, 5).map(item =>
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center space-x-2 text-sm text-gray-400">
             <Activity className="w-4 h-4 animate-pulse text-green-400" />
-            <span>Live Dashboard - Updates every 30s</span>
+            <span>Real-time Dashboard </span>
             <span className="text-gray-600">|</span>
             <span className="text-xs text-gray-500">
-              Last updated: {new Date().toLocaleTimeString()}
+              Last updated: {lastUpdated.toLocaleTimeString()}
             </span>
+            <button
+              onClick={refreshAnalytics}
+              disabled={isLoading}
+              className="ml-2 p-1 hover:bg-gray-700/50 rounded-full transition-colors group"
+              title="Refresh data"
+            >
+              <Activity className={`w-4 h-4 text-gray-400 group-hover:text-white transition-colors ${isLoading ? 'animate-spin' : ''}`} />
+            </button>
           </div>
           
           {/* Export Buttons with proper state management */}
@@ -222,8 +280,6 @@ ${analytics.roleDistribution.slice(0, 5).map(item =>
                 {exportStatus.loading && exportStatus.type === 'png' ? 'Generating...' : 'PNG'}
               </span>
             </button>
-            
-           
           </div>
         </div>
 
@@ -232,7 +288,7 @@ ${analytics.roleDistribution.slice(0, 5).map(item =>
           {/* Header */}
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold text-white mb-2">Analytics Dashboard</h1>
-            <p className="text-gray-400">Comprehensive view of application pipeline and performance</p>
+            <p className="text-gray-400">Real-time view of application pipeline and performance</p>
           </div>
 
           {/* Stats Cards */}
@@ -465,11 +521,147 @@ ${analytics.roleDistribution.slice(0, 5).map(item =>
               </div>
             </div>
           </div>
+           {/* ✅ Enhanced Pipeline Overview - Core Requirement: Pipeline Visualization */}
+        <div className="relative group">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-blue-500/20 rounded-3xl blur opacity-20 group-hover:opacity-30 transition-opacity"></div>
+          
+          <div className="relative bg-gray-900/40 backdrop-blur-xl rounded-3xl border border-white/10 shadow-2xl p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl border border-blue-500/20">
+                  <Activity className="w-5 h-5 text-blue-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Live Pipeline Status</h3>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-green-400">
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <span>Live Data</span>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {Object.entries(counts).filter(([key]) => key !== 'total').map(([status, count]) => {
+                const percentage = counts.total > 0 ? ((count / counts.total) * 100).toFixed(1) : 0;
+                const colorMap = {
+                  Applied: { 
+                    bg: 'from-blue-500/20 to-blue-600/20', 
+                    border: 'border-blue-500/30',
+                    text: 'text-blue-400',
+                    icon: 'text-blue-400',
+                    glow: 'shadow-blue-500/20'
+                  },
+                  Interview: { 
+                    bg: 'from-yellow-500/20 to-orange-500/20', 
+                    border: 'border-yellow-500/30',
+                    text: 'text-yellow-400',
+                    icon: 'text-yellow-400',
+                    glow: 'shadow-yellow-500/20'
+                  },
+                  Offer: { 
+                    bg: 'from-green-500/20 to-emerald-500/20', 
+                    border: 'border-green-500/30',
+                    text: 'text-green-400',
+                    icon: 'text-green-400',
+                    glow: 'shadow-green-500/20'
+                  },
+                  Rejected: { 
+                    bg: 'from-red-500/20 to-pink-500/20', 
+                    border: 'border-red-500/30',
+                    text: 'text-red-400',
+                    icon: 'text-red-400',
+                    glow: 'shadow-red-500/20'
+                  }
+                };
+                
+                const config = colorMap[status];
+                const icons = {
+                  Applied: Users,
+                  Interview: Target,
+                  Offer: Award,
+                  Rejected: X
+                };
+                
+                const IconComponent = icons[status];
+                
+                return (
+                  <div key={status} className="relative group/card">
+                    <div className={`absolute -inset-0.5 bg-gradient-to-r ${config.bg} rounded-2xl blur opacity-20 group-hover/card:opacity-30 transition-opacity`}></div>
+                    
+                    <div className={`relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border ${config.border} text-center group-hover/card:border-opacity-50 transition-all duration-300 ${config.glow} shadow-lg group-hover/card:transform group-hover/card:scale-105`}>
+                      {/* Icon */}
+                      <div className="flex justify-center mb-4">
+                        <div className={`p-3 bg-gradient-to-r ${config.bg} rounded-xl border ${config.border}`}>
+                          <IconComponent className={`w-6 h-6 ${config.icon}`} />
+                        </div>
+                      </div>
+                      
+                      {/* Count with Animation */}
+                      <div className={`text-3xl font-bold ${config.text} mb-2 transition-all duration-300 group-hover/card:scale-110`}>
+                        <span className="tabular-nums">{count}</span>
+                      </div>
+                      
+                      {/* Status Label */}
+                      <div className="text-white font-semibold text-sm mb-2">
+                        {status}
+                      </div>
+                      
+                      {/* Percentage */}
+                      <div className="text-xs text-gray-400 mb-3">
+                        {percentage}% of pipeline
+                      </div>
+                      
+                      {/* Progress Bar */}
+                      <div className="w-full bg-gray-700/50 rounded-full h-1.5 mb-2 overflow-hidden">
+                        <div 
+                          className={`h-1.5 rounded-full bg-gradient-to-r ${config.bg.replace('/20', '/60')} transition-all duration-700 ease-out`}
+                          style={{ width: `${Math.min(percentage, 100)}%` }}
+                        ></div>
+                      </div>
+                      
+                      {/* Additional Info */}
+                      <div className="text-xs text-gray-500">
+                        {count === 1 ? '1 candidate' : `${count} candidates`}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            
+            {/* Enhanced Pipeline Summary */}
+            <div className="mt-8 p-6 bg-gradient-to-r from-gray-800/30 to-gray-700/30 rounded-2xl border border-gray-700/30">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div className="group cursor-pointer">
+                  <div className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors tabular-nums">{counts.total}</div>
+                  <div className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">Total Pipeline</div>
+                </div>
+                <div className="group cursor-pointer">
+                  <div className="text-2xl font-bold text-green-400 group-hover:scale-110 transition-transform tabular-nums">
+                    {conversionRates.overallSuccess}%
+                  </div>
+                  <div className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">Success Rate</div>
+                </div>
+                <div className="group cursor-pointer">
+                  <div className="text-2xl font-bold text-yellow-400 group-hover:scale-110 transition-transform tabular-nums">
+                    {(counts.Interview || 0) + (counts.Offer || 0)}
+                  </div>
+                  <div className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">Active Pipeline</div>
+                </div>
+                <div className="group cursor-pointer">
+                  <div className="text-2xl font-bold text-purple-400 group-hover:scale-110 transition-transform tabular-nums">
+                    {conversionRates.applicationToInterview}%
+                  </div>
+                  <div className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">Interview Rate</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
           {/* Footer */}
           <div className="text-center text-gray-500 text-sm mt-8">
             <p>Analytics Dashboard Report • Generated from Job Application Tracker</p>
-            <p className="text-xs mt-1">Data as of {new Date().toLocaleString()}</p>
+            <p className="text-xs mt-1">Data as of {lastUpdated.toLocaleString()}</p>
           </div>
         </div>
 
